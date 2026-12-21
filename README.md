@@ -1,6 +1,20 @@
 # The Dram Room
 
-A private, phone-friendly whiskey app. Snap a label, a bottle or a bar menu and get a card with a predicted score for *your* taste, a flavor profile (peat, smoke, sherry, fruit and more), how to drink it, community and critic scores, and what to try next. Keep a log, your home bar, a wishlist, and smoker sessions, see your taste broken down by country, region, style, distillery and flavor, and earn achievements.
+**A free, self-hosted whiskey app for your phone.** Snap a whisky label, a bottle or a bar menu and The Dram Room gives you a score predicted for *your* taste, a flavor profile (peat, smoke, sherry, fruit and more), how to drink it, critic scores and a community rating. It keeps your tasting log, your home bar, a wishlist and smoker sessions, shows which styles, regions, distilleries and flavors you like best, and awards achievements as you go. Scotch, bourbon, rye, Irish and Japanese whisky all work.
+
+It costs nothing to run: it lives on Cloudflare's free tier and uses free APIs (Cloudflare's own AI to read labels and build flavor profiles, and Wine-Searcher critic scores and community ratings through Apify's free plan). The one paid extra is optional: "Go deeper" research uses your own Anthropic key. Your data stays in your own account. Setup is guided: open the folder in an AI coding assistant and say "set this app up for me".
+
+| Bottle card | Flavor and how to drink it | Your whiskey log | What moves your score |
+|---|---|---|---|
+| ![Bottle card with a predicted score](docs/card.png) | ![Flavor profile and serving advice](docs/card-flavor.png) | ![Tasting log](docs/list.png) | ![Flavor breakdown of your ratings](docs/taste.png) |
+
+| Home bar | Achievements |
+|---|---|
+| ![Home bar](docs/bar.png) | ![Achievements](docs/achievements.png) |
+
+*Screenshots use made-up sample data.*
+
+## How it's built
 
 It is a single Cloudflare Worker: one `worker.js` file, a D1 database for your log, an R2 bucket for photos and backups, and Workers AI (Cloudflare's own AI, with a free daily allowance) for reading labels and writing the cards. It is locked to one person with Cloudflare Access.
 
@@ -14,6 +28,7 @@ It is a single Cloudflare Worker: one `worker.js` file, a D1 database for your l
 | `SETUP.md` | Step-by-step setup, for you or an AI assistant |
 | `setup.mjs` | Setup helper: creates everything, checks keys, shows status |
 | `AGENTS.md`, `CLAUDE.md` | Point AI assistants to SETUP.md |
+| `docs/` | Screenshots |
 | `.gitignore` | Keeps your filled-in `wrangler.toml` and profile out of git |
 | `profile.example.json` | Example taste profile |
 
