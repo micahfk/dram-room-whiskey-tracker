@@ -70,6 +70,10 @@ Open the app's address on your phone and use "Add to Home Screen" to install it 
 
 Critic scores and the community score (what Wine-Searcher users rate a bottle) come from the Wine-Searcher scraper on Apify (`s-r/wine-searcher-scraper`). It works on Apify's free plan and costs about half a cent per lookup, charged to your Apify account. Each bottle is looked up once and then remembered. Everything else works without Apify.
 
+## Devices
+
+Tested on Android (Chrome). Should work on iPhone and desktop browsers, but those haven't been tested.
+
 ## Your data
 
 Everything lives in your own Cloudflare account. Every Sunday the nightly job saves a full backup of the database into the bucket under `backups/`, keeping the newest 12.
