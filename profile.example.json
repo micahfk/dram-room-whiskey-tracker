@@ -1,0 +1,15 @@
+{
+  "name": "Sam",
+  "average": 3.4,
+  "loved": 3.8,
+  "taste": "Likes peated Islay malts and sherry-cask Speyside; less keen on young bourbon.",
+  "avoid": "Flavored whiskey",
+  "avoid_words": "",
+  "display_only": "",
+  "misses": [
+    {
+      "style": "Canadian blend",
+      "label": "Canadian blends"
+    }
+  ]
+}

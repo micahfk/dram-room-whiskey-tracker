@@ -1,0 +1,31 @@
+# Copy to wrangler.toml and fill in the ids.
+name = "dram-room"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[ai]
+binding = "AI"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "dram-room-db"
+database_id = "PUT-YOUR-D1-DATABASE-ID-HERE"
+
+[[r2_buckets]]
+binding = "IMAGES"
+bucket_name = "dram-room-images"
+
+# Nightly job: list snapshot (if CHAT_COPY=1), weekly database backup to the bucket on Sundays
+[triggers]
+crons = ["29 2 * * *"]
+
+[vars]
+ACCESS_TEAM = "yourteam.cloudflareaccess.com"
+ACCESS_AUD = "PUT-YOUR-ACCESS-AUD-TAG-HERE"
+ALLOWED_EMAIL = "you@example.com"
+PROFILE = '{"name": "Sam", "average": 3.4, "loved": 3.8, "taste": "Likes peated Islay malts and sherry-cask Speyside; less keen on young bourbon.", "avoid": "Flavored whiskey", "avoid_words": "", "display_only": "", "misses": [{"style": "Canadian blend", "label": "Canadian blends"}]}'
+CHAT_COPY = "0"
+
+# Secrets (set with `npx wrangler secret put NAME`, never put them in this file):
+#   ANTHROPIC_API_KEY  - optional, turns on "Go deeper" research
+#   APIFY_TOKEN        - optional, for critic and community scores
